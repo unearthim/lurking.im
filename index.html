@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- === 1. Primary Meta Tags === -->
+    <title>lurking.im</title>
+    <meta name="title" content="lurking.im">
+    <meta name="description"
+        content="A digital monument to the silent majority. For the millions who read without replying, who watched without subscribing, who were present in the digital space, quietly, just beyond the light of the text cursor.">
+    <meta name="keywords"
+        content="lurking, silent majority, digital observation, online presence, social web, unearth.im, digital art">
+    <meta name="author" content="lurking.im (An unearth.im Project)">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+
+    <!-- === CANONICAL LINK === -->
+    <link rel="canonical" href="https://friending.im/" />
+
+    <!-- === 2. Webmention Endpoint === -->
+    <link rel="webmention" href="https://webmention.io/unearth.im/webmention" />
+
+    <!-- === 3. Open Graph / Facebook === -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lurking.im/">
+    <meta property="og:title" content="lurking.im">
+    <meta property="og:description"
+        content="A digital monument to the silent majority. For the millions who read without replying, who watched without subscribing, who were present in the digital space, quietly, just beyond the light of the text cursor.">
+    <meta property="og:image" content="https://lurking.im/og-image.png">
+    <meta property="og:site_name" content="lurking.im">
+
+    <!-- === 4. Twitter Card === -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://lurking.im/">
+    <meta property="twitter:title" content="lurking.im">
+    <meta property="twitter:description"
+        content="A digital monument to the silent majority. For the millions who read without replying, who watched without subscribing, who were present in the digital space, quietly, just beyond the light of the text cursor.">
+    <meta property="twitter:image" content="https://lurking.im/og-image.png">
+
+    <!-- === 5. Favicons === -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- === Brand Color Meta Tags === -->
+    <meta name="theme-color" content="#0A0E1B">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        /* * --- lurking.im Proof of Concept ---
+         * This concept uses the unearth.im secondary "Night & Embers" color palette.
+         * The aesthetic is designed to be minimalist, slightly mysterious, and focused
+         * on the single interactive element: the watching eyes.
+         */
+        body {
+            background-color: #0A0E1B;
+            /* Deep Navy */
+            color: #F8F7F4;
+            /* Off-White */
+            font-family: 'Lora', serif;
+            overflow: hidden;
+            /* Prevents scrollbars */
+            cursor: crosshair;
+        }
+
+        /* The container for the eyes, fixed to the top right corner. */
+        .eye-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        /* The eyeball is the white, outer part of the eye. */
+        .eyeball {
+            width: 50px;
+            height: 50px;
+            background-color: #F8F7F4;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 15px rgba(248, 247, 244, 0.1);
+        }
+
+        /* The pupil is the black, inner part that moves. */
+        .pupil {
+            width: 20px;
+            height: 20px;
+            background-color: #0A0E1B;
+            border-radius: 50%;
+            position: absolute;
+            /* Centered initially using translate */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s linear;
+            /* Smooths the movement slightly */
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- The Eyes -->
+    <div class="eye-container">
+        <div class="eyeball" id="left-eye">
+            <div class="pupil"></div>
+        </div>
+        <div class="eyeball" id="right-eye">
+            <div class="pupil"></div>
+        </div>
+    </div>
+
+    <!-- The Narrative Content -->
+    <main class="text-center max-w-2xl p-8">
+        <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-4">lurking.im</h1>
+        <p class="text-lg md:text-xl text-gray-400 leading-relaxed italic">
+            A digital monument to the silent majority. For the millions who read without replying, who watched without
+            subscribing, who were present in the digital space, quietly, just beyond the light of the text cursor. This
+            is a tribute to the foundational, unspoken act of the social web.
+        </p>
+    </main>
+
+    <!-- The Attribution Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 p-4 text-center text-sm text-gray-500">
+        A digital artifact unearthed and preserved by <a href="https://unearth.im" target="_blank"
+            rel="noopener noreferrer" class="hover:text-[#FF8A00] transition-colors duration-200">unearth.im</a>
+    </footer>
+
+    <script>
+        // --- Eye Tracking Logic ---
+
+        // Listen for the 'mousemove' event on the entire document.
+        document.addEventListener('mousemove', (event) => {
+            // Select all eyeball elements.
+            const eyes = document.querySelectorAll('.eyeball');
+
+            eyes.forEach(eye => {
+                // --- 1. Get Coordinates ---
+                // Get the bounding box of the current eye to find its center.
+                const rect = eye.getBoundingClientRect();
+                const eyeX = rect.left + rect.width / 2;
+                const eyeY = rect.top + rect.height / 2;
+
+                // Get the current mouse coordinates.
+                const mouseX = event.clientX;
+                const mouseY = event.clientY;
+
+                // --- 2. Calculate Angle ---
+                // Calculate the difference in x and y between the mouse and the eye's center.
+                const deltaX = mouseX - eyeX;
+                const deltaY = mouseY - eyeY;
+                // Use Math.atan2 to get the angle in radians. This is the magic function
+                // that correctly handles all quadrants for a perfect 360-degree angle.
+                const angle = Math.atan2(deltaY, deltaX);
+
+                // --- 3. Position the Pupil ---
+                // Define the maximum distance the pupil can move from the center.
+                // This keeps the pupil within the bounds of the eyeball.
+                const radius = 10; // e.g., 10px from the center
+
+                // Use trigonometry (cosine for X, sine for Y) to calculate the new
+                // position of the pupil along the edge of a circle (defined by 'radius').
+                const pupilX = radius * Math.cos(angle);
+                const pupilY = radius * Math.sin(angle);
+
+                // --- 4. Apply Transformation ---
+                // Select the pupil within the current eye.
+                const pupil = eye.querySelector('.pupil');
+                // Apply the calculated position. We use translate(-50%, -50%) first to
+                // ensure the pupil's center is the origin, then apply the new coordinates.
+                pupil.style.transform = `translate(-50%, -50%) translate(${pupilX}px, ${pupilY}px)`;
+            });
+        });
+    </script>
+
+</body>
+
+</html>
